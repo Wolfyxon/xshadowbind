@@ -33,6 +33,11 @@ void parse_args(AppContext *ctx, int argc, char **argv) {
             exit(0);
         }
 
+        if(strcmp(arg, "--version") == 0) {
+            printf("xshadowbind v.%s\n", PROGRAM_VERSION);
+            exit(0);
+        }
+
         if(strcmp(arg, "--verbose") == 0) {
             ctx->verbose = true;
             printf("info: Verbose logging enabled\n");
@@ -197,6 +202,7 @@ void print_help() {
     puts("");
     puts("Available options:");
     puts("  --help:                   Shows this help");
+    puts("  --version:                Shows the program version");
     puts("  --check-key: <key name>:  Checks if a key is valid and returns its info.");
     puts("  --bind <combo> <command>: Binds a command to a key combination");
     puts("  --no-exec:                Disables command execution and prints them instead. Useful for testing.");

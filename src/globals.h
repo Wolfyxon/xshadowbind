@@ -8,6 +8,10 @@
 #define MAX_COMBO_LENGTH 16
 #define MAX_BINDS 1024
 
+#ifndef PROGRAM_VERSION
+#define PROGRAM_VERSION "1.0"
+#endif
+
 typedef struct {
     int combo[MAX_COMBO_LENGTH];
     size_t combo_len;
