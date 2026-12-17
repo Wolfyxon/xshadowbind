@@ -95,6 +95,13 @@ bool x11_is_window_fullscreen(AppContext *ctx, Window w) {
     return false;
 }
 
+char *x11_get_keycode_str(AppContext *ctx, int code) {
+    XID k = XkbKeycodeToKeysym(ctx->x11_display, code, 0, 0);
+    char *res = XKeysymToString(k);
+
+    return res;
+}
+
 bool x11_has_lockscreen(AppContext *ctx) {
     Window root = XDefaultRootWindow(ctx->x11_display);
 
