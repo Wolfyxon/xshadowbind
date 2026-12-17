@@ -10,13 +10,17 @@ int main(int argc, char **argv) {
         return 0;
     }
 
-    if(ctx.binds_len == 0) {
-        fprintf(stderr, "error: No valid keybinds configured. Use --help to see help.\n");
+    if(ctx.binds_len == 0 && !ctx.probing) {
+        fprintf(stderr, "error: No valid keybinds configured. Use `xshadowbind --help` to see help.\n");
         return 1;
     }
 
     if(ctx.verbose) {
         printf("info: Running main loop\n");
+    }
+
+    if(ctx.probing) {
+        printf("info: Probing mode enabled. Pressed keys will be printed.\n");
     }
 
     while(true) {
@@ -36,6 +40,11 @@ void parse_args(AppContext *ctx, int argc, char **argv) {
         if(strcmp(arg, "--version") == 0) {
             printf("xshadowbind v.%s\n", PROGRAM_VERSION);
             exit(0);
+        }
+
+        if(strcmp(arg, "--probe") == 0) {
+            ctx->probing = true;
+            continue;
         }
 
         if(strcmp(arg, "--verbose") == 0) {
@@ -207,6 +216,7 @@ void print_help() {
     puts("  --bind <combo> <command>: Binds a command to a key combination");
     puts("  --no-exec:                Disables command execution and prints them instead. Useful for testing.");
     puts("  --no-lockscreen-check:    Disables lockscreen checking. Use this if the keybinds don't work.");
+    puts("  --probe:                  Prints key names when pressed. Useful for figuring out their names.");
     puts("  --verbose:                Enables verbose logging.");
     puts("");
     puts("Example:");
@@ -216,6 +226,27 @@ void print_help() {
     puts("");
     puts("For bugs and suggestions see:");
     puts("https://github.com/Wolfyxon/xshadowbind");
+}
+
+void print_pressed_keys(AppContext *ctx) {
+    printf("info: Pressed: ");
+    
+    for(size_t i = 0; i < ctx->pressed_keys_len; i++) {
+        char *name = "<err>";
+        int code = ctx->pressed_keys[i];
+
+        if(i != 0) {
+            printf("+");
+        }
+
+        if((name = x11_get_keycode_str(ctx, code)) != NULL) {
+            printf("%s", name);    
+        } else {
+            printf("<%d>", code);
+        }
+    }
+
+    puts("");
 }
 
 void exec_bind(AppContext *ctx, KeyBind *bind) {
@@ -253,8 +284,13 @@ void main_loop(AppContext *ctx) {
         add_pressed_key(ctx, ev.code);
     } else {
         remove_pressed_key(ctx, ev.code);
+        return;
     }
-    
+
+    if(ctx->probing) {
+        print_pressed_keys(ctx);
+    }
+
     KeyBind *current_bind = get_bind(ctx, ctx->pressed_keys, ctx->pressed_keys_len);
 
     if(current_bind == NULL) {

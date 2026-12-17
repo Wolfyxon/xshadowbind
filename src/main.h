@@ -13,6 +13,7 @@ int main(int agrc, char **argv);
 void parse_args(AppContext *ctx, int argc, char **argv);
 
 void print_help();
+void print_pressed_keys(AppContext *ctx);
 void check_key(AppContext *ctx, const char *key_name);
 void add_bind(AppContext *ctx, const char *combo, const char *command);
 KeyBind *get_bind(AppContext *ctx, int *keycodes, size_t keycodes_len);

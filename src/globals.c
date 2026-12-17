@@ -31,11 +31,3 @@ void remove_pressed_key(AppContext *ctx, int code) {
         }
     }
 }
-
-void print_pressed_keys(AppContext *ctx) {
-    for(size_t i = 0; i < ctx->pressed_keys_len; i++) {
-        printf("%d ", ctx->pressed_keys[i]);
-    }
-
-    puts("");
-}

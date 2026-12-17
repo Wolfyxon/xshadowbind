@@ -23,6 +23,7 @@ typedef struct {
     int x11_opcode;
 
     bool verbose;
+    bool probing;
     bool no_exec;
     bool no_lockscreen_check;
     bool abort_run;
@@ -44,4 +45,3 @@ bool has_pressed_key(AppContext *ctx, int code);
 void add_pressed_key(AppContext *ctx, int code);
 void remove_pressed_key_at_idx(AppContext *ctx, int pos);
 void remove_pressed_key(AppContext *ctx, int code);
-void print_pressed_keys(AppContext *ctx);
